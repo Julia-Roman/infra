@@ -5,6 +5,9 @@
 {
   networking = {
     interfaces.enp2s0.wakeOnLan.enable = true;
+    # Privacy addresses pile up, a new pair whenever the old one is deprecated, and
+    # lurkology-ingest advertises each one as an ICE candidate.
+    tempAddresses = "disabled";
     nftables.enable = true;
 
     firewall = {
