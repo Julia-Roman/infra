@@ -125,7 +125,7 @@
             # a client reading slower than the stream pins megabytes of
             # buffered chat per socket until it drains
             reverse_proxy :7814 {
-              stream_timeout 5m
+              stream_timeout 12h
             }
           }
 
