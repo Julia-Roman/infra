@@ -51,8 +51,6 @@ let
       mode = "2770";
       user = "supa";
       group = "www";
-      # NFS automount, leave it to the server that exports it
-      exclude = [ "/var/www/fi.supa.sh/clips" ];
     };
     "/home/minecraft" = {
       mode = "2770";

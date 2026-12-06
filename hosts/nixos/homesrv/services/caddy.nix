@@ -48,12 +48,10 @@
           file_server
           import static
 
-          handle_path /clipper/* {
-            basic_auth {
-              api $2a$14$XAF/HBVE//6UOQ4d2AoqBu7jVS2t19/G53tktv8q1eTrEVPf9hRRG
-            }
-            reverse_proxy :8989
-          }
+          # twitch-clipper moved to s2, 308 keeps the POST
+          @clipper path_regexp clipper ^/clipper(/.*)$
+          redir @clipper https://clips.supa.sh/api{re.clipper.1}{?query} 308
+
           handle_path /twitch-clip-queue/* {
             root * /var/www/supa.codes/twitch-clip-queue
             try_files {path} /index.html
@@ -149,6 +147,10 @@
         serverAliases = [ "cf-fi.supa.sh" ];
         extraConfig = ''
           header Access-Control-Allow-Origin *
+
+          # the clips moved to s2; redir runs before every handle, so link previewers follow it too
+          @clips path_regexp clips ^/clips(/.*)$
+          redir @clips https://clips.supa.sh{re.clips.1}{?query} permanent
 
           @jakeLocked {
             path /.archive/jake/*
