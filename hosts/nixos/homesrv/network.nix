@@ -59,6 +59,8 @@
     };
   };
 
+  boot.kernel.sysctl."net.core.rmem_max" = 8388608; # 8 MiB
+
   # A stale NAT/conntrack entry somewhere on the path can blackhole one exact
   # UDP port pair indefinitely, since keepalives keep refreshing it. Moving to
   # a fresh source port gets around it; the peer roams to the new endpoint.
