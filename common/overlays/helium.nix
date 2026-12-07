@@ -11,7 +11,7 @@ inputs: final: prev: {
         postInstall = (oldAttrs.postInstall or "") + ''
           substituteInPlace $out/bin/helium \
             --replace-fail "--enable-features=WaylandWindowDecorations" \
-              "--enable-features=WaylandWindowDecorations,PlatformHEVCDecoderSupport,VaapiVideoDecoder,VaapiIgnoreDriverChecks,VaapiOnNvidiaGPUs,AcceleratedVideoDecodeLinuxGL,AcceleratedVideoDecodeLinuxZeroCopyGL --disable-gpu-memory-buffer-video-frames --disable-gpu-process-crash-limit"
+              "--enable-features=WaylandWindowDecorations,PlatformHEVCDecoderSupport,VaapiVideoDecoder,VaapiIgnoreDriverChecks,VaapiOnNvidiaGPUs,AcceleratedVideoDecodeLinuxGL,AcceleratedVideoDecodeLinuxZeroCopyGL,HeliumWebPush --disable-gpu-memory-buffer-video-frames --disable-gpu-process-crash-limit"
         '';
       });
 }
