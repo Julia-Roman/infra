@@ -94,11 +94,11 @@
         "nixpkgs": "nixpkgs"
       },
       "locked": {
-        "lastModified": 1796836930,
-        "narHash": "sha256-lvrB67Cs1s0fFuive3XNRuUugo0cWdQb+tCIZ68hu3E=",
+        "lastModified": 1796837482,
+        "narHash": "sha256-31BSfhG0Ezpgyxw+hclLIitUtwKWlrzQAx8rUc6Mi9U=",
         "owner": "Julia-Roman",
         "repo": "bestlogs-rs",
-        "rev": "9785ab8ed48548062c8cb5b78b041d27cb51c279",
+        "rev": "fcf6b988e67dafc83ee2cfbb2fe3616ad6fefc30",
         "type": "github"
       },
       "original": {
