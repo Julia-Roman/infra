@@ -131,9 +131,11 @@
         '';
       };
 
+      # Only the name the steering Worker's /whip* route sits on; the ingest
+      # nodes have hostnames of their own.
       "ingest.lurkology.com" = {
         extraConfig = ''
-          reverse_proxy :7816
+          respond 404
         '';
       };
 

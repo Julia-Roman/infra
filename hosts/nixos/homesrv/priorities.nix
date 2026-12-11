@@ -4,7 +4,6 @@ let
   # users, so they win CPU contention against the analytics workloads.
   realtime = [
     "mediamtx"
-    "lurkology-ingest"
     "srt-stream-receiver"
     "fivem"
     "mc-supa"
@@ -13,7 +12,6 @@ let
   # exactly such a stall. The game servers set their own swap limits.
   noSwap = [
     "mediamtx"
-    "lurkology-ingest"
     "srt-stream-receiver"
   ];
   # Throughput workloads that spike to all cores (queries, merges, backfills).
