@@ -19,7 +19,11 @@ let
     "clickhouse"
     "bestlogs-rs"
   ];
-  forAll = names: serviceConfig: lib.genAttrs names (_: { inherit serviceConfig; });
+  forAll =
+    names: serviceConfig:
+    lib.genAttrs names (_: {
+      inherit serviceConfig;
+    });
 in
 {
   # CPUWeight only matters while the CPU is saturated; the default is 100.
