@@ -48,10 +48,6 @@
     memoryPercent = 100;
   };
 
-  # intel_pstate: sets the energy preference to performance, so cores do not
-  # ramp up from a low frequency when a media or game packet wakes them.
-  powerManagement.cpuFreqGovernor = "performance";
-
   time.timeZone = "UTC";
 
   hardware.graphics = {
