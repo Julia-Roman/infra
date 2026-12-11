@@ -79,18 +79,6 @@
         '';
       };
 
-      "supa.gay" = {
-        extraConfig = ''
-          redir * https://bsky.app/profile/supa.gay
-        '';
-      };
-
-      "zonian.is.supa.gay" = {
-        extraConfig = ''
-          redir * https://zonian.dev/ permanent
-        '';
-      };
-
       "pgp.supa.sh" = {
         extraConfig = ''
           redir * https://fi.supa.sh/supa_pgp.asc permanent
