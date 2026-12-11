@@ -9,6 +9,7 @@
     ./users.nix
     ./permissions.nix
     ./network.nix
+    ./priorities.nix
   ]
   ++ (import ./services);
 
@@ -22,6 +23,15 @@
       # Swap is zram, so swapping idle memory out costs less than reading
       # evicted page cache back from disk.
       "vm.swappiness" = 100;
+      # Swap readahead (8 pages by default) only helps on seeking disks; on zram
+      # it decompresses seven pages nobody asked for on every fault.
+      "vm.page-cluster" = 0;
+      # ClickHouse and Postgres churn the page cache at ~200 MB/s. With the
+      # default (10) kswapd only starts once ~100 MB is free and cannot keep up,
+      # so every process ends up reclaiming inside its own allocations
+      # (allocstall was in the tens of millions). This wakes kswapd at ~550 MB
+      # free and has it reclaim up to ~1 GB.
+      "vm.watermark_scale_factor" = 150;
       # Postgres' shared memory needs 2108 pages (`SHOW
       # shared_memory_size_in_huge_pages`); raise this with shared_buffers or
       # huge_pages = try silently falls back to normal pages.
@@ -37,6 +47,10 @@
     enable = true;
     memoryPercent = 100;
   };
+
+  # intel_pstate: sets the energy preference to performance, so cores do not
+  # ramp up from a low frequency when a media or game packet wakes them.
+  powerManagement.cpuFreqGovernor = "performance";
 
   time.timeZone = "UTC";
 
