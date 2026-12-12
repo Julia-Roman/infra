@@ -73,7 +73,6 @@
       };
 
       "home.supa.sh" = {
-        serverAliases = [ "supa.home.ro" ];
         extraConfig = ''
           redir * https://supa.sh/ permanent
         '';
