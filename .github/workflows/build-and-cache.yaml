@@ -41,4 +41,4 @@ jobs:
         run: om ci run --extra-access-tokens ${{ secrets.GITHUB_TOKEN }} --results=$HOME/omci.json
 
       - name: Push to Attic
-        run: attic push infra $HOME/omci.json
+        run: attic push -j 2 infra $HOME/omci.json
