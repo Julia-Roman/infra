@@ -1,9 +1,22 @@
 {
+  inputs,
+  pkgs,
   ...
 }:
+let
+  inherit (pkgs.stdenv.hostPlatform) system;
+
+  # noctalia-qs is unmaintained and no longer builds against Qt 6.12.
+  # Backport of quickshell 5d5d498 ("all: use MOC includes instead of opaque
+  # pointer definitions").
+  quickshell = inputs.noctalia.inputs.noctalia-qs.packages.${system}.default.overrideAttrs (old: {
+    patches = (old.patches or [ ]) ++ [ ./patches/noctalia-qs-qt-6.12.patch ];
+  });
+in
 {
   programs.noctalia-shell = {
     enable = true;
+    package = inputs.noctalia.packages.${system}.default.override { inherit quickshell; };
     settings = {
       settingsVersion = 59;
       bar = {
