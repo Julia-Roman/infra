@@ -12,11 +12,22 @@ let
   quickshell = inputs.noctalia.inputs.noctalia-qs.packages.${system}.default.overrideAttrs (old: {
     patches = (old.patches or [ ]) ++ [ ./patches/noctalia-qs-qt-6.12.patch ];
   });
+
+  # Qt 6.12 added a `Color` singleton to QtQuick that shadows noctalia's own
+  # qs.Commons `Color`, leaving every theme color undefined. Importing QtQuick
+  # at 6.11 hides it; QtQuick.Window re-exports QtQuick, so it is pinned too.
+  noctalia-shell =
+    (inputs.noctalia.packages.${system}.default.override { inherit quickshell; }).overrideAttrs
+      (old: {
+        postPatch = (old.postPatch or "") + ''
+          find . -name '*.qml' -exec sed -i -E 's/^(\s*import QtQuick(\.Window)?)$/\1 6.11/' {} +
+        '';
+      });
 in
 {
   programs.noctalia-shell = {
     enable = true;
-    package = inputs.noctalia.packages.${system}.default.override { inherit quickshell; };
+    package = noctalia-shell;
     settings = {
       settingsVersion = 59;
       bar = {
