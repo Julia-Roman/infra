@@ -30,6 +30,10 @@
 
     power-profiles-daemon.enable = true;
 
+    # Otherwise only enabled implicitly by the niri module; without it Chromium
+    # browsers can't decrypt their cookies and delete them on startup.
+    gnome.gnome-keyring.enable = true;
+
     gvfs.enable = true;
     tumbler.enable = true;
 
