@@ -102,30 +102,6 @@
         '';
       };
 
-      "api.lurkology.com" = {
-        extraConfig = ''
-          encode zstd gzip
-
-          handle /firehose {
-            # a client reading slower than the stream pins megabytes of
-            # buffered chat per socket until it drains
-            reverse_proxy :7814 {
-              stream_timeout 12h
-            }
-          }
-
-          reverse_proxy :7813
-        '';
-      };
-
-      # Only the name the steering Worker's /whip* route sits on; the ingest
-      # nodes have hostnames of their own.
-      "ingest.lurkology.com" = {
-        extraConfig = ''
-          respond 404
-        '';
-      };
-
       "tv.supa.codes" = {
         extraConfig = ''
           redir https://tv.supa.sh{uri} permanent
@@ -370,32 +346,6 @@
       "staging-tx.3pixeli.ro" = {
         extraConfig = ''
           reverse_proxy 127.0.0.1:40121
-        '';
-      };
-
-      "logs.zonian.dev" = {
-        serverAliases = [ "bestlogs.supa.codes" ];
-        extraConfig = ''
-          reverse_proxy :10002
-          encode zstd gzip
-        '';
-      };
-
-      "bestlogs.lurkology.com" = {
-        extraConfig = ''
-          handle /robots.txt {
-            respond <<EOF
-            User-agent: *
-            Disallow: /
-            EOF 200
-          }
-
-          # bestlogs rate-limits on the last X-Forwarded-For entry, which
-          # Caddy would otherwise set to the Cloudflare edge.
-          reverse_proxy :10002 {
-            header_up X-Forwarded-For {client_ip}
-          }
-          encode zstd gzip
         '';
       };
     };

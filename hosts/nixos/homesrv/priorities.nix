@@ -17,7 +17,6 @@ let
   # Throughput workloads that spike to all cores (queries, merges, backfills).
   batch = [
     "clickhouse"
-    "bestlogs-rs"
   ];
   forAll =
     names: serviceConfig:
